@@ -2,7 +2,7 @@
   "name": "tiji",
   "version": "0.2.10",
   "private": true,
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "description": "题迹 —— 带 AI 学情分拣的图片题目收集、判重入库与错题复习系统（零依赖，Node 内置 SQLite）",
   "engines": {

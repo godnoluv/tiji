@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbf9f4" />
+  <meta name="color-scheme" content="light" />
+  <title>题迹 · 把每一次错题变成下一次会做</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="./style.css?v=0.2.10" />
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <a class="brand" href="#upload">
+        <span class="brand-mark">题</span>
+        <span class="brand-text">题迹<em>拍完就入库</em></span>
+      </a>
+
+      <nav id="tabs" class="nav" aria-label="主导航">
+        <button data-tab="upload" class="active">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V4m0 0L6.5 7.5M10 4l3.5 3.5" /><path d="M4 12v2.5A2.5 2.5 0 0 0 6.5 17h7a2.5 2.5 0 0 0 2.5-2.5V12" /></svg>
+          <span>上传</span>
+        </button>
+        <button data-tab="library">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H16v14H5.5A1.5 1.5 0 0 1 4 15.5v-11Z" /><path d="M4 14.5h12" /></svg>
+          <span>题库</span>
+        </button>
+        <button data-tab="triage">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8l1.45 4.2 4.25 1.5-4.25 1.8L10 14.5l-1.45-4.2L4.3 8.5l4.25-1.5L10 2.8Z" /><path d="M15.6 13.2l.65 1.8 1.75.7-1.75.75-.65 1.8-.65-1.8-1.75-.75 1.75-.7.65-1.8Z" /></svg>
+          <span>学情</span>
+        </button>
+        <button data-tab="manual">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 3.5l3 3L8 15H5v-3l8.5-8.5Z" /><path d="M12 5l3 3" /></svg>
+          <span>录入</span>
+        </button>
+        <button data-tab="practice">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" /><path d="M10 7v3.6l2.4 1.6" /></svg>
+          <span>练习</span>
+        </button>
+        <button data-tab="wrong">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" /><path d="M7.6 7.6l4.8 4.8M12.4 7.6l-4.8 4.8" /></svg>
+          <span>错题</span>
+        </button>
+        <button data-tab="review" data-admin>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h7.5L16 7v9.5H5V3.5Z" /><path d="M12 3.5V7h3.5" /><path d="M7.5 11h6M7.5 13.5h4" /></svg>
+          <span>待办</span>
+        </button>
+        <button data-tab="users" data-admin>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="7.5" r="2.75" /><path d="M3.5 16c.6-2.4 2.3-3.75 4.5-3.75S12.4 13.6 13 16" /><path d="M13 5.2a2.6 2.6 0 0 1 0 4.9M14.6 12.4c1.4.4 2.2 1.6 2.6 3.2" /></svg>
+          <span>用户</span>
+        </button>
+      </nav>
+
+      <div class="side-foot">
+        <div id="netBanner" class="banner hidden"></div>
+        <div id="aiBanner" class="banner hidden"></div>
+        <div id="userBox" class="userbox"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="page">
+        <!-- 上传 -->
+        <section id="tab-upload" class="panel active">
+          <header class="page-head">
+            <span class="eyebrow">AI STUDY CAPTURE</span>
+            <h1>只要拍照，<em>其他系统全包</em></h1>
+            <p>识别、判对错、自动命名、安排哪些题自己写、哪些题直接抄答案，全部自动完成。</p>
+          </header>
+
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="选择或拖入题目图片">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 15.5V7a2 2 0 0 1 2-2h6.5L19 11.5V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" />
+              <path d="M12.5 5v6.5H19" />
+              <path d="M8.5 15l2.2 2.2 1.8-1.8 2.5 2.6" />
+            </svg>
+            <span class="dz-kicker">只要拍照 · 其余自动完成</span>
+            <strong>把题目照片拖到这里，或点击选择</strong>
+            <span class="dz-sub">支持 jpg / png / webp / heic · 一次最多 12 张 · 上传后直接给结论，点开才看详情</span>
+            <input id="fileInput" type="file" accept="image/*" multiple hidden />
+            <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden />
+          </div>
+
+          <div class="toolbar">
+            <button id="cameraBtn" class="btn ghost">用相机拍</button>
+            <button id="pickBtn" class="btn ghost">从相册选</button>
+            <label class="inline" for="uploadStatus">这次作答
+              <select id="uploadStatus" title="默认让 AI 看图判断这次答得对不对">
+                <option value="unanswered" selected>自动判断对错</option>
+                <option value="correct">我答对了</option>
+                <option value="wrong">我答错了</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="preview" class="preview"></div>
+          <div id="uploadMsg" class="msg"></div>
+
+          <div class="section-head">
+            <h2>最近上传 <span class="section-note">默认收起，点一行展开识别详情</span></h2>
+            <button id="refreshImages" class="link">刷新</button>
+          </div>
+          <div id="imageList" class="list"></div>
+        </section>
+
+        <!-- 学情分拣 -->
+        <section id="tab-triage" class="panel">
+          <header class="page-head">
+            <span class="eyebrow">AI STUDY TRIAGE</span>
+            <h1>学情分拣</h1>
+            <p>难题、错题、薄弱题一律自己思考；只有同类题已经练熟属于重复劳动，或题目过于基础、写了纯耗时间，才直接抄答案。</p>
+          </header>
+          <div id="triageStats" class="triage-stats"></div>
+          <div class="triage-legend">
+            <div class="triage-legend-item write"><i></i><div><strong>自己写</strong><span>难题、新题、综合题、薄弱题和本次做错题都要自己想</span></div></div>
+            <div class="triage-legend-item copy"><i></i><div><strong>可直接抄答案</strong><span>同类题已练熟、属于重复劳动，或过于基础写了浪费时间</span></div></div>
+          </div>
+          <div class="toolbar triage-toolbar">
+            <label class="inline triage-run-picker" for="triageRunSelect">照片
+              <select id="triageRunSelect"></select>
+            </label>
+            <label class="inline" for="triageFilter">只看
+              <select id="triageFilter">
+                <option value="">全部</option>
+                <option value="write">只看「自己写」</option>
+                <option value="copy">含「可直接抄答案」</option>
+              </select>
+            </label>
+            <button id="triageRefresh" class="btn ghost">刷新</button>
+          </div>
+          <div id="triageList" class="triage-list"></div>
+        </section>
+
+        <!-- 题库 -->
+        <section id="tab-library" class="panel">
+          <header class="page-head">
+            <h1>题库</h1>
+            <p>长期题库：点一行展开详情，可以改字段、作废或删除。题目、作答和带批注的图片归档都保存在这里，公式会排版显示。</p>
+          </header>
+          <div class="stats" id="libStats"></div>
+          <div class="toolbar">
+            <select id="libSubject"><option value="">全部科目</option></select>
+            <select id="libKnowledge"><option value="">全部知识点</option></select>
+            <select id="libStatus">
+              <option value="">全部状态</option>
+              <option value="normal">正常</option>
+              <option value="needs_review">需审查</option>
+              <option value="invalid">已作废</option>
+            </select>
+            <input id="libKeyword" type="search" placeholder="搜索题干关键词" />
+            <button id="libSearch" class="btn primary">查询</button>
+          </div>
+          <div id="libList" class="list"></div>
+          <div class="toolbar more-row"><button id="libMore" class="btn ghost hidden">加载更多</button></div>
+        </section>
+
+        <!-- 手动录入 -->
+        <section id="tab-manual" class="panel">
+          <header class="page-head">
+            <h1>手动录入</h1>
+            <p>手边没有照片、或者只想记一道题时用。公式可以写 LaTeX，如 $x^2+1$。</p>
+          </header>
+
+          <div class="card">
+            <label class="field" for="manualStem">
+              <span>题目原文（必填）</span>
+              <textarea id="manualStem" rows="3" placeholder="例：计算 $12+30$ 的值。"></textarea>
+            </label>
+
+            <div class="grid2">
+              <label class="field" for="manualStatus">
+                <span>作答状态（必填）</span>
+                <select id="manualStatus">
+                  <option value="unanswered" selected>未作答</option>
+                  <option value="correct">正确</option>
+                  <option value="wrong">错误</option>
+                </select>
+              </label>
+              <label class="field" for="manualSource">
+                <span>出处（可选）</span>
+                <input id="manualSource" type="text" placeholder="例：练习册 P12 / 期末第 8 题" />
+              </label>
+            </div>
+
+            <div class="actions">
+              <button id="draftBtn" class="btn ghost">生成 AI 草稿（答案 / 解析 / 知识点）</button>
+              <button id="submitManualBtn" class="btn primary">提交入库</button>
+            </div>
+            <div id="manualMsg" class="msg"></div>
+
+            <div id="draftBox" class="draft hidden">
+              <label class="field" for="draftAnswer"><span>答案</span><textarea id="draftAnswer" rows="2"></textarea></label>
+              <label class="field" for="draftExplanation"><span>解析</span><textarea id="draftExplanation" rows="3"></textarea></label>
+              <label class="field" for="draftKnowledge"><span>知识点（逗号分隔，第一个为主知识点）</span><input id="draftKnowledge" type="text" /></label>
+              <p class="hint">AI 结果可以直接改；提交后按当前内容落库。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 练习 -->
+        <section id="tab-practice" class="panel">
+          <header class="page-head">
+            <h1>练习</h1>
+            <p>知识点可以多选，系统从所选范围合并抽题并自动去重；默认包含做过的题，同范围超过 5 道时优先取作答次数少的。</p>
+          </header>
+          <div class="toolbar">
+            <select id="pracSubject"><option value="">选择科目</option></select>
+            <select id="pracKnowledge" multiple aria-label="选择知识点，可多选"><option value="" disabled>选择知识点</option></select>
+            <div class="toolbar-end">
+              <label class="inline"><input id="pracExclude" type="checkbox" /> 排除做过的题</label>
+              <label class="inline" title="导出的试卷一页题目、一页答案解析，可直接打印">题数
+                <span class="number-stepper">
+                  <button id="pracCountDown" type="button" aria-label="减少题数">−</button>
+                  <input id="pracCount" type="text" inputmode="numeric" value="10" class="num" aria-label="题数" />
+                  <button id="pracCountUp" type="button" aria-label="增加题数">＋</button>
+                </span>
+              </label>
+              <button id="pracStart" class="btn primary">开始</button>
+              <button id="pracPaper" class="btn ghost">导出试卷</button>
+            </div>
+          </div>
+          <div id="pracList" class="list"></div>
+        </section>
+
+        <!-- 错题 -->
+        <section id="tab-wrong" class="panel">
+          <header class="page-head">
+            <h1>错题</h1>
+            <p>来自上传识别、手动录入和练习里标成「错误」的作答。</p>
+          </header>
+          <div class="toolbar">
+            <select id="wrongSubject"><option value="">全部科目</option></select>
+            <input id="wrongCause" type="search" placeholder="按错因筛选" />
+            <button id="wrongSearch" class="btn primary">查询</button>
+          </div>
+          <div id="wrongList" class="list"></div>
+        </section>
+
+        <!-- 待办（审查） -->
+        <section id="tab-review" class="panel">
+          <header class="page-head">
+            <h1>待办</h1>
+            <p>系统拿不准的地方会留在这里，不看也不影响正常使用。</p>
+          </header>
+          <div class="toolbar">
+            <select id="reviewKind">
+              <option value="">全部类型</option>
+              <option value="answer">作答（错因/低置信/缺字段）</option>
+              <option value="question">题目字段</option>
+              <option value="subject">科目待确认</option>
+              <option value="image_multi">一图多题</option>
+              <option value="image_failed">处理失败</option>
+              <option value="dedupe_fallback">判重兜底</option>
+            </select>
+            <input id="batchKeyword" type="search" placeholder="批量改挂：搜目标题目（留空列最近）" />
+            <button id="batchSearch" class="btn ghost">搜索</button>
+            <button id="batchApply" class="btn primary" disabled>批量改挂（0）</button>
+            <span id="batchMsg" class="hint"></span>
+          </div>
+          <div id="batchCandidates" class="list compact"></div>
+          <div id="reviewList" class="list"></div>
+        </section>
+
+        <!-- 用户（仅管理员可见） -->
+        <section id="tab-users" class="panel">
+          <header class="page-head">
+            <h1>用户</h1>
+            <p>普通用户能浏览题库、上传和录入题目；改题、删题、结待办只有管理员能做。</p>
+          </header>
+          <div class="toolbar">
+            <input id="nuName" placeholder="新用户名" autocomplete="off" />
+            <input id="nuPassword" type="password" placeholder="初始密码（至少 8 位）" autocomplete="new-password" />
+            <select id="nuRole">
+              <option value="user">普通用户</option>
+              <option value="admin">管理员</option>
+            </select>
+            <button id="nuCreate" class="btn primary">添加</button>
+            <span id="nuMsg" class="hint"></span>
+          </div>
+          <div id="userList" class="list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./app.js?v=0.2.10" type="module"></script>
+</body>
+</html>

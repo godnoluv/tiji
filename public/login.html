@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fbf9f4" />
+    <meta name="color-scheme" content="light" />
+    <title>登录 · 题迹</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css?v=0.2.10" />
+  </head>
+  <body class="auth-body">
+    <main class="auth-shell">
+      <div class="auth-brand">
+        <span class="auth-logo">题</span>
+        <div>
+          <strong>题迹</strong>
+          <span>拍下作业 · 分拣练习 · 留下进步</span>
+        </div>
+      </div>
+
+      <form id="loginForm" class="auth-card" autocomplete="on">
+        <h1>登录</h1>
+        <p class="hint">用你自己的账号登录；忘了密码找管理员重置。</p>
+
+        <label class="field">
+          <span>用户名</span>
+          <input id="username" name="username" autocomplete="username" required autofocus />
+        </label>
+
+        <label class="field">
+          <span>密码</span>
+          <input id="password" name="password" type="password" autocomplete="current-password" required />
+        </label>
+
+        <button id="loginBtn" class="btn primary" type="submit">登录</button>
+        <p id="loginMsg" class="auth-msg" role="status" aria-live="polite"></p>
+        <p class="auth-switch">
+          还没有账号？<button id="toRegister" class="link" type="button">注册一个</button>
+        </p>
+      </form>
+
+      <form id="registerForm" class="auth-card hidden" autocomplete="on">
+        <h1>注册</h1>
+        <p class="hint">注册后是普通用户：能浏览题库、上传题目、录入题目、练题；改题删题要管理员。</p>
+
+        <label class="field">
+          <span>用户名</span>
+          <input id="regUsername" name="username" autocomplete="username" required />
+          <small class="field-hint">2–32 位，字母 / 数字 / 下划线 / 点 / 短横线 / 中文</small>
+        </label>
+
+        <label class="field">
+          <span>密码</span>
+          <input id="regPassword" name="password" type="password" autocomplete="new-password" required />
+          <small class="field-hint">至少 8 位</small>
+        </label>
+
+        <label class="field">
+          <span>再输一次</span>
+          <input id="regPassword2" type="password" autocomplete="new-password" required />
+        </label>
+
+        <button id="registerBtn" class="btn primary" type="submit">注册并登录</button>
+        <p id="regMsg" class="auth-msg" role="status" aria-live="polite"></p>
+        <p class="auth-switch">
+          已经有账号？<button id="toLogin" class="link" type="button">去登录</button>
+        </p>
+      </form>
+    </main>
+    <script src="./login.js" type="module"></script>
+  </body>
+</html>

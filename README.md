@@ -1,5 +1,10 @@
 # 题迹 · TiJi
 
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-orange)](LICENSE.md)
+![Node.js >= 22.5](https://img.shields.io/badge/Node.js-%E2%89%A522.5-339933?logo=nodedotjs&logoColor=white)
+![npm dependencies: 0](https://img.shields.io/badge/npm%20dependencies-0-CB3837?logo=npm&logoColor=white)
+[![GitHub stars](https://img.shields.io/github/stars/godnoluv/tiji?logo=github&logoColor=white)](https://github.com/godnoluv/tiji/stargazers)
+
 题迹是一个面向个人学习的中文错题整理与复习应用。上传题目照片后，系统会识别题干、答案和解析，按科目与知识点归档，记录作答情况，并结合历史学习数据安排每道题应当「自己写」还是「可直接抄答案」。
 
 业务后端只使用 Node.js 内置模块，前端资源直接随项目提供，不需要安装依赖或执行构建。数学公式使用项目内置的 KaTeX。
